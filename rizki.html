@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html class="light" lang="id">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Rezpecto Resto | The Curated Hearth</title>
+
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            scroll-behavior: smooth;
+        }
+        
+        h1, h2, h3, .serif-font {
+            font-family: 'Noto Serif', serif;
+        }
+        
+        .nav-blur {
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        
+        #secret-menu {
+            display: none;
+            opacity: 0;
+            transition: all 0.5s ease-in-out;
+        }
+        
+        #secret-menu.show {
+            display: grid;
+            opacity: 1;
+            animation: fadeIn 0.6s forwards;
+        }
+        
+        @keyframes fadeIn {
+            from {
+                transform: translateY(20px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+    </style>
+
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#173124",
+                        "secondary": "#7c5730",
+                        "on-primary": "#ffffff",
+                        "on-secondary": "#ffffff",
+                        "secondary-container": "#fdcb9b",
+                        "on-secondary-container": "#79542d",
+                        "background": "#fcf9f5",
+                        "on-background": "#1c1c1a",
+                        "surface-container-low": "#f6f3ef",
+                        "surface-container-lowest": "#ffffff"
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+
+<body class="bg-background text-on-background">
+    <div class="fixed top-2 left-4 z-[60] pointer-events-none">
+        <div class="w-14 h-14 bg-white/10 rounded-full backdrop-blur flex items-center justify-center border border-white/20">
+             <span class="material-symbols-outlined text-secondary-container text-4xl">stars</span>
+        </div>
+    </div>
+
+    <nav class="fixed top-0 w-full z-50 bg-white/70 nav-blur shadow-xl shadow-emerald-900/5">
+        <div class="flex justify-between items-center max-w-7xl mx-auto px-8 py-3">
+            <div class="flex items-center gap-4">
+                <!-- LOGO SECTION -->
+                <div class="w-12 h-12 bg-primary rounded-xl flex items-center justify-center overflow-hidden">
+                    <img src="c:\Users\Pongo\OneDrive\文件\WhatsApp_Image_2026-05-06_at_23.17.54-removebg-preview.png" alt="Logo" class="w-full h-full object-cover">
+                </div>
+                <div class="text-2xl font-bold tracking-tight text-emerald-900">Rezpecto Resto</div>
+            </div>
+
+            <div class="hidden md:flex items-center gap-10">
+                <a class="text-emerald-800/70 hover:text-amber-700 transition-colors font-medium" href="#menu">Menu</a>
+                <a class="text-emerald-800/70 hover:text-amber-700 transition-colors font-medium" href="#about">Tentang</a>
+                <a class="text-emerald-800/70 hover:text-amber-700 transition-colors font-medium" href="#testimonials">Testimoni</a>
+            </div>
+
+            <a href="https://wa.me/6282342740914" target="_blank" rel="noopener noreferrer" class="bg-primary text-on-primary px-6 py-2.5 rounded-lg font-semibold shadow-lg hover:scale-105 transition-transform text-sm uppercase tracking-wide">
+                pesan sekarang
+            </a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative min-h-screen flex items-center pt-20 overflow-hidden">
+        <div class="absolute inset-0 z-0">
+            <div class="absolute inset-0 bg-gradient-to-r from-primary via-primary/80 to-transparent z-10 opacity-90"></div>
+            <img class="w-full h-full object-cover" alt="Hero Steak" src="https://images.unsplash.com/photo-1544025162-d76694265947?q=80&w=2069&auto=format&fit=crop" />
+        </div>
+        <div class="relative z-20 max-w-7xl mx-auto px-8">
+            <div class="max-w-2xl space-y-8">
+                <div class="inline-flex px-4 py-2 rounded-full bg-secondary-container text-on-secondary-container text-sm font-bold uppercase">
+                    The Curated hearth
+                </div>
+                <h1 class="text-5xl md:text-7xl text-white font-bold leading-tight">
+                    Nikmati Rasa Hidangan dalam <span class="italic font-normal text-secondary-container">Kehangatan</span> Resto.
+                </h1>
+                <p class="text-lg text-gray-200">Restoran populer di indonesia dengan tempat yang indah dan suasana yang nyaman untuk keluarga, pasangan dan teman.</p>
+                <div class="flex flex-wrap gap-4 pt-4">
+                    <a href="#menu" class="bg-secondary text-on-secondary px-8 py-4 rounded-xl font-bold text-lg group flex items-center shadow-xl hover:bg-secondary/90 transition-all">
+                        Lihat Menu Makanan
+                        <span class="material-symbols-outlined ml-2 group-hover:translate-y-1 transition-transform">restaurant_menu</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Menu Section -->
+    <section class="py-24 bg-surface-container-low" id="menu">
+        <div class="max-w-7xl mx-auto px-8">
+            <div class="mb-12">
+                <h2 class="text-4xl font-bold text-primary mb-4">Menu Unggulan Kami</h2>
+                <p class="text-gray-600">Klik tombol (+) untuk memesan makanan yang di sediakan restoran kami.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Item 1 -->
+                <div class="group bg-white p-4 rounded-2xl shadow-sm hover:-translate-y-2 transition-all">
+                    <div class="relative h-64 mb-6 overflow-hidden rounded-xl">
+                        <img class="w-full h-full object-cover transition-transform group-hover:scale-110" src="https://akcdn.detik.net.id/visual/2021/09/24/steak_11.jpeg?w=480&q=90" alt="Premium Steak" />
+                        <div class="absolute top-4 right-4 bg-secondary text-white px-3 py-1 rounded-full text-xs font-bold">FAVORIT</div>
+                    </div>
+                    <h3 class="text-xl font-bold text-primary">Steak wagyu A5</h3>
+                    <p class="text-sm text-gray-500 mb-4">Daging sapi Jepang dengan marbling melimpah dan rasa gurih seperti mentega.</p>
+                    <div class="flex items-center justify-between">
+                        <span class="text-lg font-bold text-secondary">Rp 185.000</span>
+                        <a href="https://wa.me/6282342740914?text=Halo Rezpecto Resto, saya ingin memesan Steak Wagyu A5." target="_blank" class="w-10 h-10 rounded-full bg-primary text-white flex items-center justify-center hover:bg-secondary transition-colors">
+                            <span class="material-symbols-outlined">add</span>
+                        </a>
+                    </div>
+                </div>
+                <!-- Item 2 -->
+                <div class="group bg-white p-4 rounded-2xl shadow-sm hover:-translate-y-2 transition-all">
+                    <div class="relative h-64 mb-6 overflow-hidden rounded-xl">
+                        <img class="w-full h-full object-cover transition-transform group-hover:scale-110" src="https://img.freepik.com/free-photo/plate-fettuccine-alfredo-with-fresh-parsley_9975-124881.jpg?semt=ais_hybrid&w=740&q=80a" alt="Creamy Pasta" />
+                    </div>
+                    <h3 class="text-xl font-bold text-primary">Creamy Pasta</h3>
+                    <p class="text-sm text-gray-500 mb-4">Saus kental dan lembut dengan bahan dasar susu, krim, dan keju pilihan dengan topping ayam.</p>
+                    <div class="flex items-center justify-between">
+                        <span class="text-lg font-bold text-secondary">Rp 40.000</span>
+                        <a href="https://wa.me/6282342740914?text=Halo Rezpecto Resto, saya ingin memesan Creamy Pasta." target="_blank" class="w-10 h-10 rounded-full bg-primary text-white flex items-center justify-center hover:bg-secondary transition-colors">
+                            <span class="material-symbols-outlined">add</span>
+                        </a>
+                    </div>
+                </div>
+                <!-- Item 3 -->
+                <div class="group bg-white p-4 rounded-2xl shadow-sm hover:-translate-y-2 transition-all">
+                    <div class="relative h-64 mb-6 overflow-hidden rounded-xl">
+                        <img class="w-full h-full object-cover transition-transform group-hover:scale-110" src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?q=80&w=480" alt="Signature Coffee" />
+                    </div>
+                    <h3 class="text-xl font-bold text-primary">Signature Coffee</h3>
+                    <p class="text-sm text-gray-500 mb-4">Minuman kopi andalan dengan karakter rasa unik khas Rezpecto.</p>
+                    <div class="flex items-center justify-between">
+                        <span class="text-lg font-bold text-secondary">Rp 17.500</span>
+                        <a href="https://wa.me/6282342740914?text=Halo Rezpecto Resto, saya ingin memesan Signature Coffee." target="_blank" class="w-10 h-10 rounded-full bg-primary text-white flex items-center justify-center hover:bg-secondary transition-colors">
+                            <span class="material-symbols-outlined">add</span>
+                        </a>
+                    </div>
+                </div>
+                <!-- Item 4 -->
+                <div class="group bg-white p-4 rounded-2xl shadow-sm hover:-translate-y-2 transition-all">
+                    <div class="relative h-64 mb-6 overflow-hidden rounded-xl">
+                        <img class="w-full h-full object-cover transition-transform group-hover:scale-110" src="https://media.istockphoto.com/id/1324511219/id/foto/burger-combo-dengan-mengambil-gelas-jerami-minuman-dan-kentang-goreng-sekali-pakai-dalam-kotak.jpg?s=612x612&w=0&k=20&c=UBuKv351mISZu8Sx-cWR-aUItDoSfwsOaONjm9Bqnbk=" />
+                    </div>
+                    <h3 class="text-xl font-bold text-primary">1 Paket Burgerking</h3>
+                    <p class="text-sm text-gray-500 mb-4">Sajian 1 paket burgerking yang sangat enak dan berkualitas daging premium.</p>
+                    <div class="flex items-center justify-between">
+                        <span class="text-lg font-bold text-secondary">Rp 38.000</span>
+                        <a href="https://wa.me/6282342740914?text=Halo Rezpecto Resto, saya ingin memesan 1 Paket Burgerking." target="_blank" class="w-10 h-10 rounded-full bg-primary text-white flex items-center justify-center hover:bg-secondary transition-colors">
+                            <span class="material-symbols-outlined">add</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Toggle Button -->
+            <div class="mt-16 text-center">
+                <button onclick="toggleSecretMenu(event)" class="text-primary/60 hover:text-secondary transition-all text-base font-semibold flex items-center justify-center gap-2 mx-auto group bg-secondary/10 px-6 py-3 rounded-full border border-secondary/20">
+                    <span id="eye-icon" class="material-symbols-outlined group-hover:scale-110 transition-transform">visibility</span>
+                    <span id="btn-text">Lihat Menu Sekarang</span>
+                </button>
+            </div>
+
+            <!-- SECRET MENU START -->
+            <div id="secret-menu" class="grid grid-cols-1 md:grid-cols-2 gap-8 mt-12 border-t-2 border-dashed border-secondary/20 pt-12">
+                
+                <!-- Secret Item 1 -->
+                <div class="group bg-emerald-900 text-white p-6 rounded-3xl shadow-2xl flex flex-col md:flex-row gap-6 items-center border border-secondary/30">
+                    <img class="w-32 h-32 object-cover rounded-2xl shadow-lg border-2 border-secondary/20" src="https://mocktail.net/wp-content/uploads/2021/05/Matcha-Iced-Latte_ig.jpg" alt="Matcha Latte" />
+                    <div class="flex-1 text-center md:text-left">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="text-xl font-bold text-secondary-container">Es Matcha Latte</h3>
+                            <span class="text-lg font-bold text-secondary-container">Rp 17.000</span>
+                        </div>
+                        <p class="text-sm text-gray-300 mb-4 italic">Matcha Jepang berkualitas yang dicampur susu segar dan es batu.</p>
+                        <a href="https://wa.me/6282342740914?text=Halo Rezpecto Resto, saya ingin memesan Es Matcha Latte." target="_blank" class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-secondary-container hover:text-white transition-colors">
+                            Pesan Sekarang <span class="material-symbols-outlined text-sm">arrow_forward</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Secret Item 2 -->
+                <div class="group bg-emerald-900 text-white p-6 rounded-3xl shadow-2xl flex flex-col md:flex-row gap-6 items-center border border-secondary/30">
+                    <img class="w-32 h-32 object-cover rounded-2xl shadow-lg border-2 border-secondary/20" src="https://images.unsplash.com/photo-1603133872878-684f208fb84b?q=80&w=300" alt="Nasi Goreng Udang" />
+                    <div class="flex-1 text-center md:text-left">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="text-xl font-bold text-secondary-container">Nasi Goreng Udang</h3>
+                            <span class="text-lg font-bold text-secondary-container">Rp 20.000</span>
+                        </div>
+                        <p class="text-sm text-gray-300 mb-4 italic">Nasi pera, udang segar, telur, dan sayuran pilihan dengan bumbu spesial.</p>
+                        <a href="https://wa.me/6282342740914?text=Halo Rezpecto Resto, saya ingin memesan Nasi Goreng Udang." target="_blank" class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-secondary-container hover:text-white transition-colors">
+                            Pesan Sekarang <span class="material-symbols-outlined text-sm">arrow_forward</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Secret Item 3 -->
+                <div class="group bg-emerald-900 text-white p-6 rounded-3xl shadow-2xl flex flex-col md:flex-row gap-6 items-center border border-secondary/30">
+                    <img class="w-32 h-32 object-cover rounded-2xl shadow-lg border-2 border-secondary/20" src="https://dapoernde.com/wp-content/uploads/2025/12/Bebek-Bakar-Bumbu-Hitam-by-dapoer-nde.webp" alt="Bebek Bakar" />
+                    <div class="flex-1 text-center md:text-left">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="text-xl font-bold text-secondary-container">Bebek bakar bumbu hitam</h3>
+                            <span class="text-lg font-bold text-secondary-container">Rp 30.000</span>
+                        </div>
+                        <p class="text-sm text-gray-300 mb-4 italic">hidangan khas Madura yang menonjolkan daging bebek empuk dengan bumbu rempah pekat berwarna hitam.</p>
+                        <a href="https://wa.me/6282342740914?text=Halo Rezpecto Resto, saya ingin memesan Bebek Bakar Bumbu Hitam." target="_blank" class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-secondary-container hover:text-white transition-colors">
+                            Pesan Sekarang <span class="material-symbols-outlined text-sm">arrow_forward</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Secret Item 4 -->
+                <div class="group bg-emerald-900 text-white p-6 rounded-3xl shadow-2xl flex flex-col md:flex-row gap-6 items-center border border-secondary/30">
+                    <img class="w-32 h-32 object-cover rounded-2xl shadow-lg border-2 border-secondary/20" src="https://pasinaja.id/storage/app/public/product/2024-05-13-6641d7dc64107.png" alt="Nasi Bakar" />
+                    <div class="flex-1 text-center md:text-left">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="text-xl font-bold text-secondary-container">Nasi Bakar Ayam Suwir Kemangi</h3>
+                            <span class="text-lg font-bold text-secondary-container">Rp25.000</span>
+                        </div>
+                        <p class="text-sm text-gray-300 mb-4 italic">Nasi gurih dibungkus daun pisang dengan isian ayam suwir aroma kemangi.</p>
+                        <a href="https://wa.me/6282342740914?text=Halo Rezpecto Resto, saya ingin memesan Nasi Bakar Ayam Suwir Kemangi." target="_blank" class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-secondary-container hover:text-white transition-colors">
+                            Pesan Sekarang <span class="material-symbols-outlined text-sm">arrow_forward</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- TAMBAHAN BARU: Secret Item 5 -->
+                <div class="group bg-emerald-900 text-white p-6 rounded-3xl shadow-2xl flex flex-col md:flex-row gap-6 items-center border border-secondary/30">
+                    <img class="w-32 h-32 object-cover rounded-2xl shadow-lg border-2 border-secondary/20" src="https://suara3news.com/uploads/images/202512/image_870x_693bda61686cb.webp" alt="Es Teler Creamy" />
+                    <div class="flex-1 text-center md:text-left">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="text-xl font-bold text-secondary-container">Es Teler Creamy</h3>
+                            <span class="text-lg font-bold text-secondary-container">Rp 20.000</span>
+                        </div>
+                        <p class="text-sm text-gray-300 mb-4 italic">modifikasi modern dari es teler klasik yang menonjolkan kuah kental, gurih, dan lembut.</p>
+                        <a href="https://wa.me/6282342740914?text=Halo Rezpecto Resto, saya ingin memesan Es Teler Creamy." target="_blank" class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-secondary-container hover:text-white transition-colors">
+                            Pesan Sekarang <span class="material-symbols-outlined text-sm">arrow_forward</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- TAMBAHAN BARU: Secret Item 6 -->
+                <div class="group bg-emerald-900 text-white p-6 rounded-3xl shadow-2xl flex flex-col md:flex-row gap-6 items-center border border-secondary/30">
+                    <img class="w-32 h-32 object-cover rounded-2xl shadow-lg border-2 border-secondary/20" src="https://www.recipetineats.com/tachyon/2025/09/Panna-cotta_8-close-up.jpg" alt="Panna cotta" />
+                    <div class="flex-1 text-center md:text-left">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="text-xl font-bold text-secondary-container">Panna cotta</h3>
+                            <span class="text-lg font-bold text-secondary-container">Rp 30.000</span>
+                        </div>
+                        <p class="text-sm text-gray-300 mb-4 italic">Panna cotta lembut dengan topping buah dan saus karamel.</p>
+                        <a href="https://wa.me/6282342740914?text=Halo Rezpecto Resto, saya ingin memesan Panna cotta." target="_blank" class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-secondary-container hover:text-white transition-colors">
+                            Pesan Sekarang <span class="material-symbols-outlined text-sm">arrow_forward</span>
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+            <!-- SECRET MENU END -->
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="py-24 bg-white" id="about">
+        <div class="max-w-7xl mx-auto px-8">
+            <div class="flex flex-col lg:flex-row items-center gap-16">
+                <div class="lg:w-1/2 relative">
+                    <div class="rounded-3xl overflow-hidden shadow-2xl transform hover:rotate-2 transition-transform duration-500">
+                        <img class="w-full aspect-square object-cover" src="https://nibble-images.b-cdn.net/nibble/original_images/restoran-paling-cozy-di-jakarta-01.jpg?class=large" />
+                    </div>
+                </div>
+                <div class="lg:w-1/2 space-y-6">
+                    <h3 class="text-secondary font-bold tracking-widest uppercase text-sm">Tentang Kami</h3>
+                    <h2 class="text-4xl md:text-5xl font-bold text-primary">Lebih dari Sekadar <span class="italic font-normal">Restoran.</span></h2>
+                    <div class="w-20 h-1.5 bg-secondary rounded-full"></div>
+                    <p class="text-gray-700 leading-relaxed text-lg">Berawal dari sebuah dapur kecil, <span class="font-bold text-primary">Rezpecto Resto</span> hadir untuk merayakan setiap momen berharga Anda dengan bahan premium pilihan.</p>
+                    <div class="grid grid-cols-2 gap-8 pt-6">
+                        <div class="border-l-4 border-secondary pl-4">
+                            <div class="text-2xl font-bold text-primary">100%</div>
+                            <div class="text-sm text-gray-500">Bahan premium</div>
+                        </div>
+                        <div class="border-l-4 border-secondary pl-4">
+                            <div class="text-2xl font-bold text-primary">2018</div>
+                            <div class="text-sm text-gray-500">Sejak Didirikan</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="py-24 bg-surface-container-low" id="testimonials">
+        <div class="max-w-7xl mx-auto px-8">
+            <div class="text-center mb-16">
+                <h3 class="text-secondary font-bold tracking-widest uppercase text-sm mb-2">Suara Pelanggan</h3>
+                <h2 class="text-4xl font-bold text-primary">Apa Kata Mereka?</h2>
+                <div class="w-20 h-1.5 bg-secondary rounded-full mx-auto mt-4"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Testi 1 -->
+                <div class="bg-white p-8 rounded-3xl shadow-sm border border-emerald-900/5 flex flex-col justify-between hover:shadow-md transition-all">
+                    <div>
+                        <div class="flex gap-1 mb-4">
+                            <span class="material-symbols-outlined text-yellow-400" style="font-variation-settings: 'FILL' 1">star</span>
+                            <span class="material-symbols-outlined text-yellow-400" style="font-variation-settings: 'FILL' 1">star</span>
+                            <span class="material-symbols-outlined text-yellow-400" style="font-variation-settings: 'FILL' 1">star</span>
+                            <span class="material-symbols-outlined text-yellow-400" style="font-variation-settings: 'FILL' 1">star</span>
+                            <span class="material-symbols-outlined text-yellow-400" style="font-variation-settings: 'FILL' 1">star</span>
+                        </div>
+                        <p class="text-gray-700 italic mb-6">"Steak Wagyu A5-nya benar-benar juara! Lumer di mulut dan suasananya sangat homey."</p>
+                    </div>
+                    <div class="flex items-center gap-4">
+                        <div>
+                            <p class="font-bold text-primary">Galang</p>
+                            <p class="text-xs text-gray-500">Pelanggan Setia</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Testi 2 -->
+                <div class="bg-white p-8 rounded-3xl shadow-sm border border-emerald-900/5 flex flex-col justify-between hover:shadow-md transition-all">
+                    <div>
+                        <div class="flex gap-1 mb-4">
+                            <span class="material-symbols-outlined text-yellow-400" style="font-variation-settings: 'FILL' 1">star</span>
+                            <span class="material-symbols-outlined text-yellow-400" style="font-variation-settings: 'FILL' 1">star</span>
+                            <span class="material-symbols-outlined text-yellow-400" style="font-variation-settings: 'FILL' 1">star</span>
+                            <span class="material-symbols-outlined text-yellow-400" style="font-variation-settings: 'FILL' 1">star</span>
+                            <span class="material-symbols-outlined text-yellow-400" style="font-variation-settings: 'FILL' 1">star</span>
+                        </div>
+                        <p class="text-gray-700 italic mb-6">"Nyobain Nasi Bakar Ayam Suwir di sini aromanya wangi banget. Pelayanannya cepat dan ramah."</p>
+                    </div>
+                    <div class="flex items-center gap-4">
+                        <div>
+                            <p class="font-bold text-primary">Luis Figo</p>
+                            <p class="text-xs text-gray-500">Food Blogger</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Testi 3 -->
+                <div class="bg-white p-8 rounded-3xl shadow-sm border border-emerald-900/5 flex flex-col justify-between hover:shadow-md transition-all">
+                    <div>
+                        <div class="flex gap-1 mb-4">
+                            <span class="material-symbols-outlined text-yellow-400" style="font-variation-settings: 'FILL' 1">star</span>
+                            <span class="material-symbols-outlined text-yellow-400" style="font-variation-settings: 'FILL' 1">star</span>
+                            <span class="material-symbols-outlined text-yellow-400" style="font-variation-settings: 'FILL' 1">star</span>
+                            <span class="material-symbols-outlined text-yellow-400" style="font-variation-settings: 'FILL' 1">star</span>
+                            <span class="material-symbols-outlined text-yellow-400" style="font-variation-settings: 'FILL' 1">star</span>
+                        </div>
+                        <p class="text-gray-700 italic mb-6">"Signature Coffee-nya punya karakter rasa yang unik. Tempatnya asik buat nongkrong."</p>
+                    </div>
+                    <div class="flex items-center gap-4">
+                        <div>
+                            <p class="font-bold text-primary">Felinda</p>
+                            <p class="text-xs text-gray-500">Wiraswasta</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-primary text-white py-12 text-center">
+        <div class="max-w-7xl mx-auto px-8">
+            <p class="text-xl font-bold mb-2">Rezpecto Resto</p>
+            <p class="text-secondary-container/80 italic mb-4">"The Curated Hearth"</p>
+            <p class="text-xs text-gray-500">© 2026 Rezpecto Resto. Hubungi: +62 823-4274-0914</p>
+        </div>
+    </footer>
+
+    <script>
+        function toggleSecretMenu(event) {
+            const menu = document.getElementById('secret-menu');
+            const eyeIcon = document.getElementById('eye-icon');
+            const btnText = document.getElementById('btn-text');
+
+            if (menu.classList.contains('show')) {
+                menu.classList.remove('show');
+                eyeIcon.innerText = 'visibility';
+                btnText.innerText = 'Lihat Menu Sekarang';
+            } else {
+                menu.classList.add('show');
+                eyeIcon.innerText = 'visibility_off';
+                btnText.innerText = 'Tutup Menu';
+
+                setTimeout(() => {
+                    menu.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'center'
+                    });
+                }, 150);
+            }
+        }
+    </script>
+</body>
+
+</html>
